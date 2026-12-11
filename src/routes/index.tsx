@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import hero from "../assets/hero.jpg";
+import { onSectionLinkClick } from "../lib/scroll-to-section";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -71,12 +72,12 @@ function Index() {
     <div id="top" className="font-sans">
       <header className="absolute inset-x-0 top-0 z-10">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <a href="#top" className="font-display text-2xl font-bold text-primary-foreground">
+          <a href="#top" onClick={onSectionLinkClick} className="font-display text-2xl font-bold text-primary-foreground">
             Morning Brew
           </a>
           <nav className="hidden gap-8 text-sm font-medium text-primary-foreground sm:flex">
             {nav.map(([l, h]) => (
-              <a key={h} href={h} className="opacity-90 hover:opacity-100">
+              <a key={h} href={h} onClick={onSectionLinkClick} className="opacity-90 hover:opacity-100">
                 {l}
               </a>
             ))}
@@ -95,7 +96,7 @@ function Index() {
           <p className="mt-6 max-w-lg text-lg text-primary-foreground/85">
             Small-batch coffee, fresh pastries and a cozy corner waiting just for you.
           </p>
-          <a href="#menu" className="mt-10 inline-flex rounded-full bg-accent px-8 py-4 font-semibold text-accent-foreground shadow-lg transition hover:brightness-105">
+          <a href="#menu" onClick={onSectionLinkClick} className="mt-10 inline-flex rounded-full bg-accent px-8 py-4 font-semibold text-accent-foreground shadow-lg transition hover:brightness-105">
             View our menu
           </a>
         </div>
